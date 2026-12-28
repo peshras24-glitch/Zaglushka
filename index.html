@@ -1,573 +1,89 @@
 <!DOCTYPE html>
-<html lang="tg">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Фонди Чилгази — Ҳисоботи шаффоф ва зиндаи фонд</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Шрифти Inter бо дастгирии пурраи кириллии тоҷикӣ -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Страница не найдена</title>
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background-color: #060d0b;
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.22), transparent),
-        radial-gradient(circle at 85% 30%, rgba(20, 184, 166, 0.10), transparent 40%),
-        radial-gradient(circle at 15% 75%, rgba(6, 95, 70, 0.16), transparent 45%);
-      background-attachment: fixed;
-      color: #f1f5f9;
-      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 20px;
     }
 
-    /* Эффекти шишаи хира (glassmorphism) */
-    .glass {
-      background: rgba(15, 23, 21, 0.65);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .card {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 48px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
-    .glass-hover {
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .glass-hover:hover {
-      transform: translateY(-3px);
-      border-color: rgba(52, 211, 153, 0.35);
-      box-shadow: 0 16px 36px -14px rgba(16, 185, 129, 0.25);
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .animate-fade-up {
-      animation: fadeUp 0.6s ease-out forwards;
+    .code {
+      font-size: 84px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
     }
 
-    @keyframes modalIn {
-      from {
-        opacity: 0;
-        transform: scale(0.94) translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #f8fafc;
     }
-    .modal-animate {
-      animation: modalIn 0.22s ease-out forwards;
+
+    p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #94a3b8;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      background: #38bdf8;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 10px;
+      transition: background 0.2s, transform 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      background: #7dd3fc;
+      transform: translateY(-1px);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
-
-  <!-- 1. Плашкаи болоии огоҳӣ (ВЕРСИЯИ НАМУНАВӢ) -->
-  <div class="sticky top-0 z-40 border-b border-amber-400/25 bg-amber-950/85 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-center gap-2.5 text-center">
-      <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
-        <path d="M12 9v4"/>
-        <path d="M12 17h.01"/>
-      </svg>
-      <p class="text-xs sm:text-sm font-medium text-amber-100 leading-snug">
-        <span class="inline-block font-bold tracking-wide text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 rounded-full mr-1.5 text-[11px] sm:text-xs">
-          ВЕРСИЯИ НАМУНАВӢ
-        </span>
-        Ин маблағҳо воқеӣ нестанд — ҳамаи рақамҳо ва амалиётҳо танҳо ҳамчун намуна барои нишон додани кори сайт оварда шудаанд.
-      </p>
-    </div>
+<body>
+  <div class="card">
+    <div class="code">404</div>
+    <h1>Ой! Такой страницы не существует</h1>
+    <p>Возможно, она была удалена, перенесена или в адресе закралась ошибка.</p>
+    <button class="btn" onclick="history.back()">Вернуться назад</button>
   </div>
-
-  <!-- Контейнери асосӣ -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8 sm:space-y-10">
-
-    <!-- 2. Сарлавҳа (Header) -->
-    <header class="animate-fade-up flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <div class="flex items-center gap-3.5 sm:gap-4">
-        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 p-[1px] shadow-lg shadow-emerald-950/60 shrink-0">
-          <div class="w-full h-full rounded-2xl bg-[#071310] flex items-center justify-center">
-            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <path d="m9 12 2 2 4-4"/>
-            </svg>
-          </div>
-        </div>
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Фонди Чилгази
-          </h1>
-          <p class="text-sm sm:text-base text-emerald-200/75 font-medium">
-            Ҳисоботи шаффоф ва зиндаи фонд
-          </p>
-        </div>
-      </div>
-
-      <!-- Нишони навсозӣ -->
-      <div class="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-2 rounded-full glass text-xs sm:text-sm text-slate-300">
-        <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-        </span>
-        <span>Навсозӣ: <strong class="text-white font-semibold">28 декабри 2026</strong></span>
-      </div>
-    </header>
-
-    <!-- 3. Блоки «Ҳоло дар хазина» -->
-    <section class="animate-fade-up space-y-4">
-      <div class="flex items-end justify-between gap-2">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">
-            Ҳоло дар хазина
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Ҳисоби ҷудогонаи маблағҳо дар кортҳо ва пули нақд
-          </p>
-        </div>
-        <span class="text-[11px] uppercase tracking-wider font-semibold text-emerald-400/90 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full shrink-0">
-          Намуна
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-        <!-- Корт 1: Корт / Ҳисоб (TJS) -->
-        <article class="glass glass-hover rounded-3xl p-5 sm:p-6 relative overflow-hidden">
-          <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-emerald-500/10 blur-xl pointer-events-none"></div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="20" height="14" x="2" y="5" rx="2"/>
-                <line x1="2" x2="22" y1="10" y2="10"/>
-              </svg>
-            </div>
-            <span class="text-xs font-semibold text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-full">
-              TJS
-            </span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-400 font-medium">Корт / Ҳисоб (TJS)</p>
-          <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1">
-            20 000 <span class="text-lg sm:text-xl font-semibold text-emerald-300">сомонӣ</span>
-          </p>
-          <p class="text-xs text-slate-400 mt-3 pt-3 border-t border-white/5 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            Дар ҳисоби бонкӣ
-          </p>
-        </article>
-
-        <!-- Корт 2: Корт / Ҳисоб (RUB) -->
-        <article class="glass glass-hover rounded-3xl p-5 sm:p-6 relative overflow-hidden">
-          <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-teal-500/10 blur-xl pointer-events-none"></div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-2xl bg-teal-500/15 border border-teal-400/25 flex items-center justify-center text-teal-300">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
-                <path d="M2 12h20"/>
-              </svg>
-            </div>
-            <span class="text-xs font-semibold text-teal-300 bg-teal-500/10 px-2.5 py-1 rounded-full">
-              RUB
-            </span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-400 font-medium">Корт / Ҳисоб (RUB)</p>
-          <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1">
-            250 000 <span class="text-lg sm:text-xl font-semibold text-teal-300">рубл</span>
-          </p>
-          <p class="text-xs text-slate-400 mt-3 pt-3 border-t border-white/5 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
-            Интиқолҳо аз ФР
-          </p>
-        </article>
-
-        <!-- Корт 3: Пули нақд (дар хазиначӣ) -->
-        <article class="glass glass-hover rounded-3xl p-5 sm:p-6 relative overflow-hidden">
-          <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-amber-500/10 blur-xl pointer-events-none"></div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/25 flex items-center justify-center text-amber-300">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="20" height="12" x="2" y="6" rx="2"/>
-                <circle cx="12" cy="12" r="2"/>
-                <path d="M6 12h.01M18 12h.01"/>
-              </svg>
-            </div>
-            <span class="text-xs font-semibold text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-full">
-              НАҚД
-            </span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-400 font-medium">Пули нақд (дар хазиначӣ)</p>
-          <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1">
-            3 600 <span class="text-lg sm:text-xl font-semibold text-amber-300">сомонӣ</span>
-          </p>
-          <p class="text-xs text-slate-400 mt-3 pt-3 border-t border-white/5 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-            Дар дасти хазиначии масъул
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 4. Блоки пешрафти мақсади ҷорӣ -->
-    <section class="animate-fade-up glass rounded-3xl p-5 sm:p-6">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3.5">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/20 flex items-center justify-center text-emerald-400 shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M12 16v-4"/>
-              <path d="M12 8h.01"/>
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-sm sm:text-base font-bold text-white">
-              Мақсади ҷорӣ: Таъмири роҳ
-            </h3>
-            <p class="text-xs text-slate-400">Ҷамъоварӣ шуд: 12 000 аз 20 000 сомонӣ</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2.5 self-start sm:self-auto">
-          <span class="text-[11px] font-medium text-amber-200 bg-amber-500/15 border border-amber-400/25 px-2.5 py-0.5 rounded-full">
-            Намуна
-          </span>
-          <span class="text-lg sm:text-xl font-extrabold text-emerald-400">60%</span>
-        </div>
-      </div>
-
-      <!-- Прогресс-бар -->
-      <div class="w-full h-3 bg-slate-800/80 rounded-full overflow-hidden p-0.5 border border-white/5">
-        <div
-          class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-300 shadow-sm shadow-emerald-400/40 transition-all duration-1000"
-          style="width: 60%;"
-        ></div>
-      </div>
-      <div class="flex items-center justify-between text-xs text-slate-400 mt-2.5">
-        <span>Ҷамъоварӣ шуд: <strong class="text-slate-200">12 000 сомонӣ</strong></span>
-        <span>Нақша: <strong class="text-slate-200">20 000 сомонӣ</strong></span>
-      </div>
-    </section>
-
-    <!-- 5. Блоки «Таърихи амалиётҳо» -->
-    <section class="animate-fade-up space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">
-            Таърихи амалиётҳо
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Ҳамаи воридот ва хароҷотҳо бо чеки тасдиқкунанда
-          </p>
-        </div>
-
-        <!-- Тугмаҳои филтр -->
-        <div class="inline-flex p-1 rounded-2xl glass self-start sm:self-auto" role="tablist" aria-label="Филтри амалиётҳо">
-          <button
-            type="button"
-            data-filter="all"
-            class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emerald-500 text-slate-950 shadow-sm"
-          >
-            Ҳама
-          </button>
-          <button
-            type="button"
-            data-filter="income"
-            class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white"
-          >
-            Воридот
-          </button>
-          <button
-            type="button"
-            data-filter="expense"
-            class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white"
-          >
-            Хароҷот
-          </button>
-        </div>
-      </div>
-
-      <!-- Рӯйхати амалиётҳо -->
-      <div id="operations-list" class="space-y-3"></div>
-    </section>
-
-    <!-- 7. Футери поёнӣ -->
-    <footer class="animate-fade-up pt-4 space-y-4 text-center">
-      <div class="glass rounded-3xl p-5 sm:p-6">
-        <div class="flex items-center justify-center gap-2.5 text-emerald-300 mb-1.5">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-          <p class="text-xs sm:text-sm font-semibold text-white">
-            Амният ва махфият
-          </p>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-300">
-          Маълумоти шахсӣ ва рақами кортҳо дар сайт нишон дода намешаванд.
-        </p>
-      </div>
-
-  
-  <!-- 6. Равзанаи модалӣ барои «Сурати чек» -->
-  <div
-    id="receipt-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-  >
-    <div class="modal-animate w-full max-w-sm bg-slate-50 text-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-white/20">
-      <!-- Қисми болоии чек -->
-      <div class="bg-emerald-950 text-white px-6 py-4 flex items-center justify-between">
-        <div>
-          <p id="modal-title" class="text-sm font-bold tracking-wide">НАМУНАИ ЧЕК</p>
-          <p class="text-[11px] text-emerald-300/90 mt-0.5">Фонди Чилгази • Тасдиқи хароҷот</p>
-        </div>
-        <button
-          type="button"
-          id="close-modal-btn"
-          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
-          aria-label="Пӯшидан"
-        >
-          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 6 6 18"/>
-            <path d="m6 6 12 12"/>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Маълумоти чек -->
-      <div class="p-6 space-y-4">
-        <div class="text-center pb-4 border-b border-dashed border-slate-300">
-          <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Маблағи хароҷот</p>
-          <p id="modal-amount" class="text-3xl font-extrabold text-slate-900 mt-1">- 1 500 сомонӣ</p>
-          <div class="mt-2.5 flex items-center justify-center gap-2">
-            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
-              ✓ Тасдиқ шуд
-            </span>
-            <span class="inline-block text-[11px] font-semibold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">
-              Намунаи чек
-            </span>
-          </div>
-        </div>
-
-        <dl class="space-y-2.5 text-sm">
-          <div class="flex justify-between gap-4">
-            <dt class="text-slate-500">Таъинот:</dt>
-            <dd id="modal-title-text" class="font-semibold text-slate-800 text-right">—</dd>
-          </div>
-          <div class="flex justify-between gap-4">
-            <dt class="text-slate-500">Сана:</dt>
-            <dd id="modal-date" class="font-medium text-slate-800 text-right">—</dd>
-          </div>
-          <div class="flex justify-between gap-4">
-            <dt class="text-slate-500">Манбаъ:</dt>
-            <dd id="modal-source" class="font-medium text-slate-800 text-right">—</dd>
-          </div>
-          <div class="flex justify-between gap-4">
-            <dt class="text-slate-500">Рақами расид:</dt>
-            <dd id="modal-id" class="font-mono text-xs bg-slate-200/80 px-2 py-0.5 rounded text-slate-700">#CH-001</dd>
-          </div>
-        </dl>
-
-        <div class="pt-4 border-t border-dashed border-slate-300 text-center">
-          <p class="text-[11px] text-slate-500 leading-relaxed">
-            Дар версияи воқеӣ дар ин ҷо сурати аслии чеки коғазӣ ё расиди бонкӣ нишон дода мешавад.
-          </p>
-          <button
-            type="button"
-            id="modal-ok-btn"
-            class="mt-4 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors"
-          >
-            Пӯшидан
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Скрипти филтр ва равзанаи модалӣ -->
-  <script>
-    const operations = [
-      {
-        id: 'CH-105',
-        type: 'expense',
-        amount: '- 1 500 сомонӣ',
-        title: 'Харидани семент барои таъмири роҳ',
-        source: 'Пули нақд',
-        date: '27.12.2026',
-        hasReceipt: true,
-      },
-      {
-        id: 'CH-104',
-        type: 'income',
-        amount: '+ 500 сомонӣ',
-        title: 'Иштирокчӣ №14',
-        source: 'Корт TJS',
-        date: '26.12.2026',
-        hasReceipt: false,
-      },
-      {
-        id: 'CH-103',
-        type: 'income',
-        amount: '+ 15 000 рубл',
-        title: 'Пинҳонӣ (Аноним)',
-        source: 'Корт RUB',
-        date: '25.12.2026',
-        hasReceipt: false,
-      },
-      {
-        id: 'CH-102',
-        type: 'expense',
-        amount: '- 850 сомонӣ',
-        title: 'Харидани чароғҳо барои кӯча',
-        source: 'Корт TJS',
-        date: '23.12.2026',
-        hasReceipt: true,
-      },
-      {
-        id: 'CH-101',
-        type: 'income',
-        amount: '+ 1 000 сомонӣ',
-        title: 'Иштирокчӣ №08',
-        source: 'Пули нақд',
-        date: '21.12.2026',
-        hasReceipt: false,
-      },
-    ];
-
-    const listEl = document.getElementById('operations-list');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const modal = document.getElementById('receipt-modal');
-    const closeModalBtn = document.getElementById('close-modal-btn');
-    const modalOkBtn = document.getElementById('modal-ok-btn');
-
-    function renderOperations(filter) {
-      const filtered = filter === 'all'
-        ? operations
-        : operations.filter(op => op.type === filter);
-
-      listEl.innerHTML = filtered.map(op => {
-        const isExpense = op.type === 'expense';
-        const iconBg = isExpense
-          ? 'bg-rose-500/15 border-rose-400/25 text-rose-400'
-          : 'bg-emerald-500/15 border-emerald-400/25 text-emerald-400';
-        const amountColor = isExpense ? 'text-rose-400' : 'text-emerald-400';
-
-        const iconSvg = isExpense
-          ? `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10"/><path d="M17 7v10H7"/></svg>`
-          : `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>`;
-
-        const receiptBtn = op.hasReceipt
-          ? `<button type="button" data-receipt-id="${op.id}" class="receipt-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-emerald-500/20 text-slate-200 hover:text-emerald-200 border border-white/10 hover:border-emerald-400/30 transition-all shrink-0">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
-              Сурати чек
-            </button>`
-          : '';
-
-        return `
-          <article class="glass rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-colors hover:border-white/15">
-            <div class="flex items-start sm:items-center gap-3.5 min-w-0">
-              <div class="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${iconBg}">
-                ${iconSvg}
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm sm:text-base font-semibold text-white truncate sm:whitespace-normal">
-                  ${op.title}
-                </p>
-                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-400 mt-1">
-                  <span class="text-slate-300 font-medium">${op.source}</span>
-                  <span class="text-slate-600">•</span>
-                  <span>${op.date}</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between sm:justify-end gap-3 pl-13 sm:pl-0 shrink-0">
-              ${receiptBtn}
-              <p class="text-sm sm:text-base font-bold ${amountColor} whitespace-nowrap ml-auto">
-                ${op.amount}
-              </p>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      document.querySelectorAll('.receipt-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const opId = btn.getAttribute('data-receipt-id');
-          const op = operations.find(item => item.id === opId);
-          if (op) openReceiptModal(op);
-        });
-      });
-    }
-
-    function openReceiptModal(op) {
-      document.getElementById('modal-amount').textContent = op.amount;
-      document.getElementById('modal-title-text').textContent = op.title;
-      document.getElementById('modal-date').textContent = op.date;
-      document.getElementById('modal-source').textContent = op.source;
-      document.getElementById('modal-id').textContent = '#' + op.id;
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeReceiptModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => {
-          b.classList.remove('bg-emerald-500', 'text-slate-950', 'shadow-sm');
-          b.classList.add('text-slate-300', 'hover:text-white');
-        });
-        btn.classList.add('bg-emerald-500', 'text-slate-950', 'shadow-sm');
-        btn.classList.remove('text-slate-300', 'hover:text-white');
-
-        renderOperations(btn.getAttribute('data-filter'));
-      });
-    });
-
-    closeModalBtn.addEventListener('click', closeReceiptModal);
-    modalOkBtn.addEventListener('click', closeReceiptModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeReceiptModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-        closeReceiptModal();
-      }
-    });
-
-    // Намоиши аввала
-    renderOperations('all');
-  </script>
 </body>
 </html>
-```
